@@ -22,7 +22,7 @@ var clearUrl = url.replace(/#.*/, ""); // то что выше, скопиров
 var e, w, p, xp, q;
 var wid = window.innerWidth;
 var pt; //pageType;
-var y, i;
+var y, i, g;
 
 p=url.indexOf('tennis')
 if (p>0) {
@@ -33,7 +33,20 @@ function onEb(){ // по кнопке
   alert("Test");}
 
 function onKn2(){ // по кнопке
-  window.open("about:blank");}
+  //xp="/html/body/application/div[3]/div[1]/div/div/div/div[2]/div/div/div[1]/div/div/div/div[2]/div/div[1]/div/div[1]/div/div[2]/div[11]/div/div[1]/div[1]/div[1]/a";
+  //xp="/html/body/application/div[3]/div[1]/div/div/div/div[2]/div/div/div[1]/div/div/div/div[2]/div/div[1]/div/div[1]/div/div[2]/div/div/div[1]/div[1]/div[1]/a";
+  //xp="/html/body/application/div[3]/div[1]/div/div/div/div[2]/div/div/div[1]/div/div/div/div[2]/div/div[1]/div/div[1]/div/div[2]/div/div/div/div[2]/div[1]/a
+    xp="/html/body/application/div[3]/div[1]/div/div/div/div[2]/div/div/div[1]/div/div/div/div[2]/div/div[1]/div/div[1]/div/div[2]/div/div/div/div/div[1]/a";
+  e=document.evaluate(xp, document, null, XPathResult.UNORDERED_NODE_SNAPSHOT_TYPE, null); 
+  //alert(e.snapshotLength);
+  g='';
+  //for (i=0; i<e.length; i++) {
+  for (i=0; i<e.snapshotLength; i++) {
+  	w=e.snapshotItem(i);
+    g=g+w.innerHTML+'\n';
+  };  
+  alert(g);
+}
 
 const doload = function() {
   w = document.getElementsByClassName("measure-default-scroll--CAG4K");
